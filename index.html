@@ -859,6 +859,13 @@ margin: 0;
 .calc-deposit-row strong { font-family: 'Lora', serif; font-size: 1.35rem; color: #B4DC82; }
 .calc-deposit-row.sub { margin-top: 0.35rem; font-size: 0.76rem; color: rgba(255,255,255,0.6); }
 .calc-deposit-row.sub span:last-child { font-family: 'Lora', serif; }
+.calc-choice {
+  display: flex; align-items: center; gap: 0.8rem; cursor: pointer;
+  border: 1.5px solid #E8C49A; border-radius: 1.2rem; padding: 1rem 1.2rem; margin-bottom: 0.8rem;
+  background-color: #FDF6EC; transition: border-color 0.3s, background-color 0.3s;
+}
+.calc-choice.on { border-color: #7B9E4A; background-color: #F3F6E8; }
+.calc-choice input { width: 1.15rem; height: 1.15rem; accent-color: #3A5A2A; flex-shrink: 0; }
 .calc-note {
   display: flex; gap: 0.7rem; align-items: flex-start; margin: 0 0 1.1rem;
   background: linear-gradient(135deg, #F0F5E8, #E5EDD5); border: 1px solid #B4DC82; border-radius: 1rem; padding: 0.9rem 1.1rem;
@@ -1105,7 +1112,25 @@ margin: 0;
         </div>
 
         <div class="calc-step">
-          <div class="calc-step-title"><span class="calc-step-num">3</span>加購項目</div>
+          <div class="calc-step-title"><span class="calc-step-num">3</span>貼紙圖案來源</div>
+          <p class="calc-step-note">外包裝貼紙免加價，請選擇貼紙圖案由誰提供</p>
+          <label class="calc-choice" id="src-draw">
+            <input type="radio" name="calcSrc" value="draw">
+            <span class="calc-item-name">🎨 由平凡家繪製似顏繪
+              <span class="calc-item-price">下訂後提供照片，由我繪製專屬似顏繪</span>
+            </span>
+          </label>
+          <label class="calc-choice" id="src-own">
+            <input type="radio" name="calcSrc" value="own">
+            <span class="calc-item-name">🖼️ 自備貼紙圖檔
+              <span class="calc-item-price">由你提供想印製的圖檔，不需繪製似顏繪</span>
+            </span>
+          </label>
+          <div class="calc-hint" id="hint-src"></div>
+        </div>
+
+        <div class="calc-step">
+          <div class="calc-step-title"><span class="calc-step-num">4</span>加購項目</div>
           <div class="calc-addon">
             <div class="calc-item-name">🏷️ 額外加購標籤貼紙
               <span class="calc-item-price">一份 35 小張　·　$50 / 份　·　僅限「另外多印」的貼紙需求，小物外包裝貼紙不需加購</span>
@@ -1646,12 +1671,19 @@ margin: 0;
     }
 
     // copy text
+    var srcEl = document.querySelector('input[name="calcSrc"]:checked'), src = srcEl ? srcEl.value : '';
+    $('src-draw').classList.toggle('on', src === 'draw');
+    $('src-own').classList.toggle('on', src === 'own');
+    $('hint-src').textContent = hasMain && !src ? '請選擇貼紙圖案來源，才能複製估價明細' : '';
+    $('hint-src').classList.toggle('warn', hasMain && !src);
+    var srcText = src === 'draw' ? '由平凡家繪製似顏繪（下訂後提供照片）' : '自備貼紙圖檔（不需繪製似顏繪）';
     var btn = $('calcCopy');
-    btn.disabled = !ready;
-    if (ready) {
+    btn.disabled = !(ready && src);
+    if (ready && src) {
       lastText = '【平凡家｜客製小物估價明細】\n' +
         '婚期／活動日期：' + weddingText + '\n' +
-        '建議最晚下單日：' + deadlineText + '\n\n' +
+        '建議最晚下單日：' + deadlineText + '\n' +
+        '貼紙圖案：' + srcText + '\n\n' +
         copyLines.join('\n') + '\n' +
         '・黑貓宅配運費 = ' + money(SHIPPING) + '\n\n' +
         '預估總額：' + money(total) + '（含運費）\n' +
@@ -1659,7 +1691,7 @@ margin: 0;
         '尾款：' + money(balance) + '（收貨日前兩週再通知）\n' +
         '※ 此為網站試算之預估金額，想請你協助確認檔期與正式報價，謝謝！';
     }
-    if (!btn.classList.contains('done')) btn.textContent = '📋 複製這份估價明細去私訊';
+    if (!btn.classList.contains('done')) btn.textContent = (ready && !src) ? '請先選擇貼紙圖案來源' : '📋 複製這份估價明細去私訊';
   }
 
   function copyText(text) {
@@ -1697,6 +1729,7 @@ margin: 0;
     $(id).addEventListener('input', update);
     $(id).addEventListener('change', update);
   });
+  document.querySelectorAll('input[name="calcSrc"]').forEach(function (r) { r.addEventListener('change', update); });
   $('calcCopy').addEventListener('click', function () {
     var btn = this;
     copyText(lastText).then(function () {
