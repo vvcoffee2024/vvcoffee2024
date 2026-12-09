@@ -840,6 +840,12 @@ margin: 0;
 .calc-qty input:disabled { background-color: #F2E9D8; color: #B5A58A; }
 .calc-hint { margin-top: 0.7rem; font-size: 0.76rem; line-height: 1.8; color: #5E7F36; min-height: 1.2rem; }
 .calc-hint.warn { color: #C8390A; }
+.calc-note {
+  display: flex; gap: 0.7rem; align-items: flex-start; margin: 0 0 1.1rem;
+  background: linear-gradient(135deg, #F0F5E8, #E5EDD5); border: 1px solid #B4DC82; border-radius: 1rem; padding: 0.9rem 1.1rem;
+  font-size: 0.8rem; line-height: 1.85; color: #3A5A2A;
+}
+.calc-note strong { color: #2D4820; }
 .calc-addon {
   display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
   padding: 0.9rem 0; border-bottom: 1px dashed #E8C49A;
@@ -988,9 +994,11 @@ margin: 0;
         <div class="product-body">
           <span class="product-badge">✦ 主打商品</span>
           <h3>婚禮小物<br>似顏繪客製單入包</h3>
-          <p>花生糖單入包裝，外貼客製的新人似顏繪貼紙。每一份都是獨一無二的伴手禮，讓賓客感受到你們的心意。</p>
+          <p>花生糖單入包裝，外貼客製貼紙（可為新人似顏繪，也可自行提供想印製的貼紙圖檔），外包裝貼紙不須另外加價。每一份都是獨一無二的伴手禮，讓賓客感受到你們的心意。</p>
           <div class="product-tags">
             <span class="product-tag">🎨 客製似顏繪</span>
+            <span class="product-tag">🖼️ 可自備貼紙圖檔</span>
+            <span class="product-tag">✅ 貼紙免加價</span>
             <span class="product-tag">📝 單入包裝</span>
             <span class="product-tag">✉️ 特殊需求諮詢</span>
             <span class="product-tag">📦 最低訂購量洽詢</span>
@@ -1035,6 +1043,10 @@ margin: 0;
         <div class="calc-step">
           <div class="calc-step-title"><span class="calc-step-num">2</span>選擇品項與數量</div>
           <p class="calc-step-note">單品項最少訂購 90 個，勾選後即可調整數量</p>
+          <div class="calc-note">
+            <span>✅</span>
+            <p><strong>小物外包裝的貼紙「不須」另外加價</strong>，費用已包含在商品單價內。貼紙可由我繪製似顏繪，<strong>也可自行提供想印製的貼紙圖檔</strong>。</p>
+          </div>
 
           <div class="calc-item" id="item-peanut">
             <div class="calc-item-top">
@@ -1074,8 +1086,8 @@ margin: 0;
         <div class="calc-step">
           <div class="calc-step-title"><span class="calc-step-num">3</span>加購項目</div>
           <div class="calc-addon">
-            <div class="calc-item-name">🏷️ 標籤貼紙
-              <span class="calc-item-price">一份 35 小張　·　$50 / 份</span>
+            <div class="calc-item-name">🏷️ 額外加購標籤貼紙
+              <span class="calc-item-price">一份 35 小張　·　$50 / 份　·　僅限「另外多印」的貼紙需求，小物外包裝貼紙不需加購</span>
             </div>
             <div class="calc-qty">
               <button type="button" data-target="qty-sticker" data-step="-1" aria-label="減少">−</button>
@@ -1319,14 +1331,14 @@ margin: 0;
         <div class="step-number">02</div>
         <span class="step-icon">🖼️</span>
         <h4>下訂、提供照片</h4>
-        <p>下訂後請提供想繪製成似顏繪的照片，並告知標籤貼紙上想印製文字</p>
+        <p>下訂後請提供想繪製成似顏繪的照片（或自備想印製的貼紙圖檔），並告知貼紙上想印製的文字</p>
         <div class="step-detail">📍 留意照片人物細節清晰度</div>
       </div>
       <div class="step reveal reveal-delay-3">
         <div class="step-number">03</div>
         <span class="step-icon">✏️</span>
         <h4>似顏繪繪製</h4>
-        <p>開始繪製似顏繪標籤貼紙，完成後會先傳給你確認，可提出修改意見</p>
+        <p>開始繪製似顏繪標籤貼紙，完成後會先傳給你確認，可提出修改意見（自備圖檔者會與你確認印製效果）</p>
         <div class="step-detail">📍 定稿後會先製作標籤貼紙</div>
       </div>
       <div class="step reveal reveal-delay-4">
@@ -1340,7 +1352,7 @@ margin: 0;
         <div class="step-number">05</div>
         <span class="step-icon">🍬</span>
         <h4>手工製糖</h4>
-        <p>按照訂單數量炒製花生糖，分裝、貼上似顏繪貼紙，逐一品管確認</p>
+        <p>按照訂單數量炒製花生糖，分裝、貼上客製貼紙，逐一品管確認</p>
         <div class="step-detail">📍 新鮮現做</div>
       </div>
       <div class="step reveal reveal-delay-2">
@@ -1489,7 +1501,7 @@ margin: 0;
     coffee: { name: '啡你莫屬｜濾掛咖啡包', unit: '包', base: 38, bulk: 35, threshold: 300 }
   };
   var ADDONS = {
-    sticker:  { name: '標籤貼紙（35 小張／份）', unit: '份', price: 50 },
+    sticker:  { name: '額外加購標籤貼紙（35 小張／份）', unit: '份', price: 50 },
     contract: { name: '客製化 A4 結婚書約・星幻卡（3 入／組）', unit: '組', price: 850 }
   };
   var $ = function (id) { return document.getElementById(id); };
