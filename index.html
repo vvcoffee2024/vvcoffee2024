@@ -1116,15 +1116,11 @@ margin: 0;
           <p class="calc-step-note">外包裝貼紙免加價，請選擇貼紙圖案由誰提供</p>
           <label class="calc-choice" id="src-draw">
             <input type="radio" name="calcSrc" value="draw">
-            <span class="calc-item-name">🎨 由平凡家繪製似顏繪
-              <span class="calc-item-price">下訂後提供照片，由我繪製專屬似顏繪</span>
-            </span>
+            <span class="calc-item-name">🎨 由平凡家繪製似顏繪</span>
           </label>
           <label class="calc-choice" id="src-own">
             <input type="radio" name="calcSrc" value="own">
-            <span class="calc-item-name">🖼️ 自備貼紙圖檔
-              <span class="calc-item-price">由你提供想印製的圖檔，不需繪製似顏繪</span>
-            </span>
+            <span class="calc-item-name">🖼️ 自備圖</span>
           </label>
           <div class="calc-hint" id="hint-src"></div>
         </div>
@@ -1676,7 +1672,7 @@ margin: 0;
     $('src-own').classList.toggle('on', src === 'own');
     $('hint-src').textContent = hasMain && !src ? '請選擇貼紙圖案來源，才能複製估價明細' : '';
     $('hint-src').classList.toggle('warn', hasMain && !src);
-    var srcText = src === 'draw' ? '由平凡家繪製似顏繪（下訂後提供照片）' : '自備貼紙圖檔（不需繪製似顏繪）';
+    var srcText = src === 'draw' ? '由平凡家繪製似顏繪（下訂後提供照片）' : '自備圖（不需繪製似顏繪）';
     var btn = $('calcCopy');
     btn.disabled = !(ready && src);
     if (ready && src) {
