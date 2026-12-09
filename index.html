@@ -840,6 +840,25 @@ margin: 0;
 .calc-qty input:disabled { background-color: #F2E9D8; color: #B5A58A; }
 .calc-hint { margin-top: 0.7rem; font-size: 0.76rem; line-height: 1.8; color: #5E7F36; min-height: 1.2rem; }
 .calc-hint.warn { color: #C8390A; }
+.product-cta {
+  display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1.4rem;
+  background-color: #C8833A; color: #fff; padding: 0.8rem 1.8rem; border-radius: 3rem;
+  text-decoration: none; font-size: 0.9rem; letter-spacing: 0.08em; font-family: 'Noto Serif TC', serif;
+  box-shadow: 0 4px 20px rgba(200,131,58,0.35); transition: all 0.3s;
+}
+.product-cta:hover { background-color: #9A5F20; transform: translateY(-2px); }
+.calc-trial { margin-top: 0.8rem; font-size: 0.8rem; line-height: 1.9; color: #7A5A3A; }
+.calc-trial a { color: #3A5A2A; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.calc-trial a:hover { color: #C8833A; }
+.calc-deposit {
+  background-color: rgba(180,220,130,0.14); border: 1px solid rgba(180,220,130,0.4);
+  border-radius: 1.2rem; padding: 1rem 1.3rem; margin-bottom: 1.2rem;
+}
+.calc-deposit[hidden] { display: none; }
+.calc-deposit-row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font-size: 0.82rem; color: rgba(255,255,255,0.85); }
+.calc-deposit-row strong { font-family: 'Lora', serif; font-size: 1.35rem; color: #B4DC82; }
+.calc-deposit-row.sub { margin-top: 0.35rem; font-size: 0.76rem; color: rgba(255,255,255,0.6); }
+.calc-deposit-row.sub span:last-child { font-family: 'Lora', serif; }
 .calc-note {
   display: flex; gap: 0.7rem; align-items: flex-start; margin: 0 0 1.1rem;
   background: linear-gradient(135deg, #F0F5E8, #E5EDD5); border: 1px solid #B4DC82; border-radius: 1rem; padding: 0.9rem 1.1rem;
@@ -1001,7 +1020,7 @@ margin: 0;
             <span class="product-tag">✅ 貼紙免加價</span>
             <span class="product-tag">📝 單入包裝</span>
             <span class="product-tag">✉️ 特殊需求諮詢</span>
-            <span class="product-tag">📦 最低訂購量洽詢</span>
+            <span class="product-tag">📦 單品項最低 90 個</span>
           </div>
         </div>
       </div>
@@ -1016,6 +1035,7 @@ margin: 0;
             <span class="product-tag">🚚 7-11 寄送</span>
             <span class="product-tag">📦 300g / 袋</span>
           </div>
+          <a href="https://myship.7-11.com.tw/general/detail/GM2503013561346" target="_blank" rel="noopener" class="product-cta">🛒 前往 7-11 賣貨便下單</a>
         </div>
       </div>
     </div>
@@ -1028,16 +1048,17 @@ margin: 0;
   <div class="section-inner">
     <div class="calc-header reveal">
       <div class="section-label">預算試算</div>
-      <h2 class="section-title">婚禮小物預算計算機</h2>
-      <p>輸入婚期、選擇品項與數量，馬上看到預估金額與建議最晚下單日，再把明細複製下來私訊給我就可以囉</p>
+      <h2 class="section-title">客製小物預算計算機</h2>
+      <p>輸入婚期或活動日期（入厝、應援、開幕都歡迎）、選擇品項與數量，馬上看到預估金額、訂金與建議最晚下單日，再把明細複製下來私訊給我就可以囉</p>
+      <p class="calc-trial">想先試吃口味嗎？歡迎先至<a href="https://myship.7-11.com.tw/general/detail/GM2503013561346" target="_blank" rel="noopener">7-11賣貨便</a>帶一包 300g 家庭包回家品嚐🥜</p>
     </div>
 
     <div class="calc-grid">
       <div class="calc-panel reveal reveal-delay-1">
 
         <div class="calc-step">
-          <div class="calc-step-title"><span class="calc-step-num">1</span>婚期日期</div>
-          <input type="date" id="calcDate" class="calc-date" aria-label="婚期日期">
+          <div class="calc-step-title"><span class="calc-step-num">1</span>婚期／活動日期</div>
+          <input type="date" id="calcDate" class="calc-date" aria-label="婚期或活動日期">
         </div>
 
         <div class="calc-step">
@@ -1117,8 +1138,13 @@ margin: 0;
           <li class="empty">請先勾選上方品項</li>
         </ul>
 
+        <div class="calc-deposit" id="calcDeposit" hidden>
+          <div class="calc-deposit-row"><span>💰 訂金（總額的 1/2）</span><strong id="depositAmt">—</strong></div>
+          <div class="calc-deposit-row sub"><span>尾款（收貨日前兩週再通知）</span><span id="balanceAmt">—</span></div>
+        </div>
+
         <div class="calc-deadline" id="calcDeadline">
-          <div class="calc-deadline-label">📅 建議最晚下單日（婚期前 30 天）</div>
+          <div class="calc-deadline-label">📅 建議最晚下單日（婚期／活動前 30 天）</div>
           <div class="calc-deadline-date" id="deadlineDate">請先選擇婚期</div>
           <div class="calc-deadline-sub" id="deadlineSub"></div>
         </div>
@@ -1128,7 +1154,7 @@ margin: 0;
           <a href="https://www.instagram.com/vvcoffee2024" target="_blank" rel="noopener">前往 Instagram 私訊</a>
           <a href="https://www.threads.com/@vvcoffee2024" target="_blank" rel="noopener">前往 Threads 私訊</a>
         </div>
-        <p class="calc-disclaimer">＊ 預估金額僅供參考，實際內容與檔期以私訊確認後的報價為準。</p>
+        <p class="calc-disclaimer">＊ 訂金為預估總額（含運費）的 1/2，尾款於收貨日前兩週再通知。預估金額僅供參考，實際內容與檔期以私訊確認後的報價為準。</p>
       </div>
     </div>
 
@@ -1331,7 +1357,7 @@ margin: 0;
         <div class="step-number">02</div>
         <span class="step-icon">🖼️</span>
         <h4>下訂、提供照片</h4>
-        <p>下訂後請提供想繪製成似顏繪的照片（或自備想印製的貼紙圖檔），並告知貼紙上想印製的文字</p>
+        <p>支付 1/2 訂金完成下訂後，請提供想繪製成似顏繪的照片（或自備想印製的貼紙圖檔），並告知貼紙上想印製的文字</p>
         <div class="step-detail">📍 留意照片人物細節清晰度</div>
       </div>
       <div class="step reveal reveal-delay-3">
@@ -1345,7 +1371,7 @@ margin: 0;
         <div class="step-number">04</div>
         <span class="step-icon">💳</span>
         <h4>確認尾款</h4>
-        <p>交貨日前兩週完成尾款付款後，依照預計交貨日即排單製作配送</p>
+        <p>收貨日前兩週會通知你支付尾款，付款完成後依照預計交貨日排單製作配送</p>
         <div class="step-detail">📍 匯款 / 轉帳</div>
       </div>
       <div class="step reveal reveal-delay-1">
@@ -1379,7 +1405,7 @@ margin: 0;
         <div class="notice-item-icon">📅</div>
         <div>
           <h4>提早預約</h4>
-          <p>婚禮小物最晚 <strong> 1 個月前</strong> 須下訂（預付訂金），旺季（秋季）名額有限，請儘早確認</p>
+          <p>婚禮小物最晚 <strong> 1 個月前</strong> 須下訂（支付 1/2 訂金），旺季（秋季）名額有限，請儘早確認</p>
         </div>
       </div>
       <div class="notice-item reveal reveal-delay-2">
@@ -1407,14 +1433,14 @@ margin: 0;
         <div class="notice-item-icon">💰</div>
         <div>
           <h4>付款方式</h4>
-          <p>訂製婚禮小物目前接受 <strong>銀行轉帳</strong>，付清全額始安排生產，不接受貨到付款</p>
+          <p>下單時先支付 <strong>總額 1/2 訂金</strong>，<strong>收貨日前兩週</strong>會通知支付尾款，尾款付清後安排出貨。目前接受 <strong>銀行轉帳</strong>，不接受貨到付款</p>
         </div>
       </div>
       <div class="notice-item reveal reveal-delay-2">
         <div class="notice-item-icon">📦</div>
         <div>
           <h4>最低訂購量</h4>
-          <p>婚禮小物有 <strong>最低訂購數量</strong> 限制，詳情請私訊諮詢</p>
+          <p>客製小物 <strong>單品項最低訂購 90 個</strong>（花生糖、咖啡包各自計算），單品項達 300 個以上享優惠單價，可先用上方預算試算估價</p>
         </div>
       </div>
     </div>
@@ -1582,6 +1608,9 @@ margin: 0;
       });
     }
 
+    var deposit = Math.ceil(total / 2), balance = total - deposit;
+    $('calcDeposit').hidden = !ready;
+    if (ready) { $('depositAmt').textContent = money(deposit); $('balanceAmt').textContent = money(balance); }
     $('calcTotal').innerHTML = ready ? money(total) + '<small>含運費</small>' : '—';
     $('calcAvg').textContent = ready && totalPieces > 0 ? '商品小計 ' + money(subtotal) + '　·　約 ' + money(Math.round(subtotal / totalPieces)) + ' / 件（不含運費）' : '';
 
@@ -1600,7 +1629,7 @@ margin: 0;
       $('deadlineDate').textContent = deadlineText;
       var sub = '';
       if (wd < today) {
-        sub = '這個日期已經過囉，請確認婚期是否正確。';
+        sub = '這個日期已經過囉，請確認日期是否正確。';
         box.classList.add('late');
       } else if (diff < 0) {
         sub = '已超過建議下單日，檔期不一定排得進去，請盡快私訊確認！';
@@ -1612,7 +1641,7 @@ margin: 0;
         sub = '距離最晚下單日還有 ' + diff + ' 天。';
       }
       var m = wd.getMonth() + 1;
-      if (m >= 9 && m <= 11 && !box.classList.contains('late')) sub += '你的婚期落在秋季旺季，名額有限，建議提早預約。';
+      if (m >= 9 && m <= 11 && !box.classList.contains('late')) sub += '這個日期落在秋季婚禮旺季，名額有限，建議提早預約。';
       $('deadlineSub').textContent = sub;
     }
 
@@ -1620,12 +1649,14 @@ margin: 0;
     var btn = $('calcCopy');
     btn.disabled = !ready;
     if (ready) {
-      lastText = '【平凡家｜婚禮小物估價明細】\n' +
-        '婚期：' + weddingText + '\n' +
+      lastText = '【平凡家｜客製小物估價明細】\n' +
+        '婚期／活動日期：' + weddingText + '\n' +
         '建議最晚下單日：' + deadlineText + '\n\n' +
         copyLines.join('\n') + '\n' +
         '・黑貓宅配運費 = ' + money(SHIPPING) + '\n\n' +
         '預估總額：' + money(total) + '（含運費）\n' +
+        '應付訂金（總額 1/2）：' + money(deposit) + '\n' +
+        '尾款：' + money(balance) + '（收貨日前兩週再通知）\n' +
         '※ 此為網站試算之預估金額，想請你協助確認檔期與正式報價，謝謝！';
     }
     if (!btn.classList.contains('done')) btn.textContent = '📋 複製這份估價明細去私訊';
